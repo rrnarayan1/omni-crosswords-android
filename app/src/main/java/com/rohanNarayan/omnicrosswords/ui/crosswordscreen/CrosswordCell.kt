@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.rohanNarayan.omnicrosswords.ui.theme.BlueFocused100
 import com.rohanNarayan.omnicrosswords.ui.theme.BlueFocused25
 import com.rohanNarayan.omnicrosswords.ui.theme.BlueFocused50
 import com.rohanNarayan.omnicrosswords.ui.theme.BlueFocused60
@@ -29,6 +30,7 @@ import com.rohanNarayan.omnicrosswords.ui.theme.InProgressOrange
 import com.rohanNarayan.omnicrosswords.ui.theme.RedError40
 import com.rohanNarayan.omnicrosswords.ui.theme.RedError50
 import com.rohanNarayan.omnicrosswords.ui.theme.RedError70
+import com.rohanNarayan.omnicrosswords.ui.theme.RedError90
 import com.rohanNarayan.omnicrosswords.ui.theme.ShadedGrey
 
 @Composable
@@ -49,12 +51,19 @@ fun CrosswordCell(
     val isCellRed = errorTrackingEnabled && value != "" && value != correctValue
     val backgroundColor = when {
         !isEditable -> Color.Black
+        isShaded && isCellRed && isFocusedTag -> RedError90
         isCellRed && isFocusedTag -> RedError70
+        isShaded && isCellRed && isHighlighted -> RedError70
         isCellRed && isHighlighted -> RedError50
+        isShaded && isCellRed -> RedError50
         isCellRed -> RedError40
+        isShaded && isDarkMode && isFocusedTag -> BlueFocused100
         isDarkMode && isFocusedTag -> BlueFocused80
+        isShaded && isDarkMode && isHighlighted -> BlueFocused80
         isDarkMode && isHighlighted -> BlueFocused50
+        isShaded && !isDarkMode && isFocusedTag -> BlueFocused80
         !isDarkMode && isFocusedTag -> BlueFocused60
+        isShaded && !isDarkMode && isHighlighted -> BlueFocused50
         !isDarkMode && isHighlighted -> BlueFocused25
         isShaded -> ShadedGrey
         isDarkMode -> GreyBackground
