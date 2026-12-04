@@ -173,6 +173,8 @@ fun CrosswordScreen(
                                             val tag = (row * crossword.width + column).toInt()
                                             val letter = state.entry.getOrElse(tag) { "" }
                                             val isHighlighted = state.highlighted.contains(tag)
+                                            val isExtraHighlighted =
+                                                crossword.clueToExtraHighlightMap[vm.getClueId()]?.contains(tag)
                                             val showHelpReceived: Boolean =
                                                 if (settings.value.showHelpIndicators)
                                                     state.helpTracking?.getOrElse(tag) { false }
@@ -186,6 +188,7 @@ fun CrosswordScreen(
                                                 symbol = crossword.symbols[tag],
                                                 isFocusedTag = (tag == state.focusedTag),
                                                 isHighlighted = isHighlighted,
+                                                isExtraHighlighted = isExtraHighlighted ?: false,
                                                 boxWidthDp = boxWidthDp,
                                                 onClick = { vm.onCellTap(tag) }
                                             )

@@ -98,6 +98,14 @@ class CrosswordDataViewModel(private val dao: CrosswordDao, private val db: Fire
             }
         }
 
+        val clueToExtraHighlightMap: MutableMap<String, MutableList<Int>> = mutableMapOf()
+        for ((clueId, clue) in clues) {
+            clueToExtraHighlightMap[clueId] = mutableListOf()
+            extractClueReferences(clue).forEach {
+                clueToExtraHighlightMap[clueId]?.addAll(clueToTagsMap[it]!!.toList())
+            }
+        }
+
         return Crossword(
             id = id,
             outletName = outletName,
@@ -119,7 +127,38 @@ class CrosswordDataViewModel(private val dao: CrosswordDao, private val db: Fire
             elapsedTime = 0,
             isCustom = isCustom,
             helpTracking = helpTracking,
+            clueToExtraHighlightMap = clueToExtraHighlightMap
         )
+    }
+
+    /**
+     *
+     * Extracts clue ids from a clue text, if any exist
+     * "17-, 49-, and 69-Across" -> ["17A","49A","69A"]
+     * "1- and 5-Down" -> ["1D","4D"]
+     * "12-, 14-Across" -> ["12A","14A"]
+     * "23-Down" -> ["23D"]
+     */
+    fun extractClueReferences(clue: String): List<String> {
+        val groupRegex = Regex(
+            pattern = """\b(?<nums>(?:\d+\s*-\s*(?:,\s*)?(?:and\s+|&\s*)?)+)(?<dir>across|down)\b""",
+            option = RegexOption.IGNORE_CASE
+        )
+        val numberRegex = Regex("""\d+""")
+
+        val results = mutableListOf<String>()
+        for (match in groupRegex.findAll(clue)) {
+            val dir = match.groups["dir"]?.value ?: continue
+            val nums = match.groups["nums"]?.value ?: continue
+
+            val direction = dir.uppercase().first()
+            val numbers = numberRegex.findAll(nums).map { it.value }
+
+            for (num in numbers) {
+                results.add("$num$direction")
+            }
+        }
+        return results
     }
 
     fun localGetAllRecords(

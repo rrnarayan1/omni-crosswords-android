@@ -28,7 +28,11 @@ data class Crossword(
     @ColumnInfo(name = "is_hidden") val isHidden: Boolean,
     @ColumnInfo(name = "elapsed_time", defaultValue = "0") val elapsedTime: Long,
     @ColumnInfo(name = "is_custom", defaultValue = "0") val isCustom: Boolean,
-    @ColumnInfo(name = "help_tracking", defaultValue = "[]") val helpTracking: List<Boolean>
+    @ColumnInfo(name = "help_tracking", defaultValue = "[]") val helpTracking: List<Boolean>,
+    @ColumnInfo(
+        name = "clue_to_extra_highlight_map",
+        defaultValue = "'{}'"
+    ) val clueToExtraHighlightMap: Map<String, List<Int>>
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

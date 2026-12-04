@@ -32,6 +32,8 @@ import com.rohanNarayan.omnicrosswords.ui.theme.RedError50
 import com.rohanNarayan.omnicrosswords.ui.theme.RedError70
 import com.rohanNarayan.omnicrosswords.ui.theme.RedError90
 import com.rohanNarayan.omnicrosswords.ui.theme.ShadedGrey
+import com.rohanNarayan.omnicrosswords.ui.theme.Yellow50
+import com.rohanNarayan.omnicrosswords.ui.theme.Yellow70
 
 @Composable
 fun CrosswordCell(
@@ -42,6 +44,7 @@ fun CrosswordCell(
     symbol: Int,
     isFocusedTag: Boolean,
     isHighlighted: Boolean,
+    isExtraHighlighted: Boolean,
     boxWidthDp: Float,
     onClick: () -> Unit
 ) {
@@ -66,6 +69,8 @@ fun CrosswordCell(
         isShaded && !isDarkMode && isHighlighted -> BlueFocused50
         !isDarkMode && isHighlighted -> BlueFocused25
         isShaded -> ShadedGrey
+        isDarkMode && isExtraHighlighted -> Yellow70
+        isExtraHighlighted -> Yellow50
         isDarkMode -> GreyBackground
         else -> MaterialTheme.colorScheme.surface // white or grey
     }

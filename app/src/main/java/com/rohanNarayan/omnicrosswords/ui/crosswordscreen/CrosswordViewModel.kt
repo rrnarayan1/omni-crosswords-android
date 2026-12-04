@@ -57,13 +57,17 @@ class CrosswordViewModel(
 
     private var timerJob: Job? = null
 
-    fun getActiveClue(): String? {
+    fun getClueId(): String? {
         val currentState = _uiState.value
         val clueId: String? = getClueId(
             tag = currentState.focusedTag, goingAcross = currentState.goingAcross,
             tagToClueMap = _crossword.tagToClueMap
         )
-        return _crossword.clues[clueId]
+        return clueId
+    }
+
+    fun getActiveClue(): String? {
+        return _crossword.clues[getClueId()]
     }
 
     //region Changing Focus Basics
