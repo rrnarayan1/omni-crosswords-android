@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,9 +34,11 @@ import com.rohanNarayan.omnicrosswords.data.Crossword
 import com.rohanNarayan.omnicrosswords.ui.nav.NavRoute
 import com.rohanNarayan.omnicrosswords.ui.settings.SettingsViewModel
 import com.rohanNarayan.omnicrosswords.ui.theme.InProgressOrange
+import com.rohanNarayan.omnicrosswords.ui.theme.StarGold
 import com.rohanNarayan.omnicrosswords.ui.theme.SuccessGreen
 import com.rohanNarayan.omnicrosswords.ui.utils.getProgress
 import com.rohanNarayan.omnicrosswords.ui.utils.horizontalPadding
+import com.rohanNarayan.omnicrosswords.ui.utils.solvedWithoutHelp
 import com.rohanNarayan.omnicrosswords.ui.utils.toFormattedDate
 import com.rohanNarayan.omnicrosswords.ui.utils.toTime
 import com.rohanNarayan.omnicrosswords.ui.utils.verticalPadding
@@ -124,12 +127,21 @@ fun CrosswordListItem(
                 }
 
                 if (crossword.isSolved) {
-                    Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        tint = SuccessGreen,
-                        modifier = Modifier.size(iconSize),
-                        contentDescription = "Solved"
-                    )
+                    if (settings.value.showHelpIndicators && solvedWithoutHelp(crossword = crossword)) {
+                        Icon(
+                            imageVector = Icons.Rounded.Stars,
+                            tint = StarGold,
+                            modifier = Modifier.size(iconSize),
+                            contentDescription = "Solved without help"
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            tint = SuccessGreen,
+                            modifier = Modifier.size(iconSize),
+                            contentDescription = "Solved"
+                        )
+                    }
                 } else if (progress > 0) {
                     CircularProgressIndicator(
                         progress = { progress },

@@ -1,11 +1,22 @@
 package com.rohanNarayan.omnicrosswords.ui.utils
 
+import com.rohanNarayan.omnicrosswords.data.Crossword
 import com.rohanNarayan.omnicrosswords.ui.settings.SettingsState
 
 fun getProgress(symbols: List<Int>, entry: List<String>): Float {
     val fillableSquares: Int = symbols.filter { it != -1 }.size
     val filledSquares: Int = entry.filter { it != "." }.filter { it.isNotEmpty() }.size
     return filledSquares.toFloat() / fillableSquares
+}
+
+fun getHelpUsed(crossword: Crossword): Int? {
+    return crossword.helpTracking?.fold(
+        0,
+        { acc, helpUsed -> acc + if (helpUsed) 1 else 0 })
+}
+
+fun solvedWithoutHelp(crossword: Crossword): Boolean {
+    return crossword.isSolved && getHelpUsed(crossword = crossword) == 0
 }
 
 fun getClueId(tag: Int, goingAcross: Boolean, tagToClueMap: List<Map<String, String>>): String? {
