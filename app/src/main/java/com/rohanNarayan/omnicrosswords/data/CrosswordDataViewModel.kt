@@ -2,6 +2,7 @@ package com.rohanNarayan.omnicrosswords.data
 
 import androidx.lifecycle.ViewModel
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.snapshots
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +24,7 @@ class CrosswordDataViewModel(private val dao: CrosswordDao, private val db: Fire
         val query = db.collection("crosswords")
             .whereGreaterThanOrEqualTo("date", dateToFetchAfter)
             .whereIn("crossword_outlet_name", subscribedOutlets.toList())
+            .orderBy("date", Query.Direction.DESCENDING)
             .limit(100)
 
         return query.snapshots()
