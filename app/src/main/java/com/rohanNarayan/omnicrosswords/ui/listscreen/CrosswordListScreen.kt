@@ -53,7 +53,7 @@ fun CrosswordListScreen(
     dataViewModel: CrosswordDataViewModel
 ) {
     val settings = settingsVm.settings.collectAsState()
-    var isRefreshing by remember { mutableStateOf(false) }
+    var isRefreshing by remember { mutableStateOf(true) }
     val refreshScope = rememberCoroutineScope()
     val crosswordListFlow =
         dataViewModel.localGetAllRecords(showSolved = settings.value.showSolvedPuzzles)
@@ -70,7 +70,14 @@ fun CrosswordListScreen(
             settingsVm = settingsVm,
             existingCrosswords = crosswordListFlow,
             hiddenCrosswords = hiddenCrosswordListFlow,
+            onComplete = { isRefreshing = false }
         )
+    }
+
+    LaunchedEffect(crosswordList.value.firstOrNull()?.id, isRefreshing) {
+        if (!isRefreshing && crosswordList.value.isNotEmpty()) {
+            listState.scrollToItem(0)
+        }
     }
 
     Scaffold(
@@ -101,8 +108,8 @@ fun CrosswordListScreen(
                         settingsVm = settingsVm,
                         existingCrosswords = crosswordListFlow,
                         hiddenCrosswords = hiddenCrosswordListFlow,
+                        onComplete = { isRefreshing = false }
                     )
-                    isRefreshing = false
                 }
             },
             modifier = Modifier.fillMaxSize()
@@ -137,7 +144,8 @@ fun CrosswordListScreen(
 suspend fun fetchCrosswords(
     vm: CrosswordDataViewModel, settingsVm: SettingsViewModel,
     existingCrosswords: Flow<List<Crossword>>,
-    hiddenCrosswords: Flow<List<Crossword>>
+    hiddenCrosswords: Flow<List<Crossword>>,
+    onComplete: () -> Unit
 ) {
     val maybeExistingCrosswords: List<Crossword>? = existingCrosswords.firstOrNull()
     val maybeHiddenCrosswords: List<Crossword>? = hiddenCrosswords.firstOrNull()
@@ -163,6 +171,7 @@ suspend fun fetchCrosswords(
             existingCrosswords = maybeExistingCrosswords,
             hiddenCrosswords = maybeHiddenCrosswords
         )
+        onComplete()
     }
 }
 
@@ -188,6 +197,13 @@ fun maybeDeleteCrosswords(
         } else if (!subscribedOutlets.contains(it.outletName) && !it.isCustom) {
             vm.localDelete(it)
         }
+
+        // Commented out - this deletes the last N days of crosswords
+//        val daysAgo = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+//        daysAgo.add(Calendar.DATE, -6)
+//        if (crosswordDate > daysAgo.time) {
+//            vm.localDelete(it)
+//        }
     }
 }
 
