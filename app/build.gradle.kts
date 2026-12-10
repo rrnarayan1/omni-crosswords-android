@@ -19,8 +19,8 @@ android {
         applicationId = "com.rohanNarayan.omnicrosswords"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.1.6"
+        versionCode = 14
+        versionName = "1.1.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
